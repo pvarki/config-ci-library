@@ -3,3 +3,5 @@ self-hosted-runner:
   # Labels of self-hosted runner in array of strings.
   labels:
     - arc-runner-set
+    - arc-runner-heavy
+    - arc-runner-superheavy

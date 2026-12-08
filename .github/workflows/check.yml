@@ -187,5 +187,5 @@ jobs:
           test "$EXIT_CODE" -ne 0
 
           grep -F \
-            "publish-image requires 'runs-on: arc-runner-set'" \
+            "publish-image requires 'runs-on: arc-runner-set|arc-runner-heavy|arc-runner-superheavy'" \
             <<<"$OUTPUT"
