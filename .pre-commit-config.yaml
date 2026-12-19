@@ -38,6 +38,18 @@ repos:
           "DETECT_SECRETS_ARGS=[--baseline, .secrets.baseline]"
         language: script
         pass_filenames: false
+      - id: generate-typescript-oxc-precommit
+        name: Generate typescript-oxc.pre-commit-config.yaml
+        entry: >-
+          pre-commit/configs/generate.sh generate
+          pre-commit/configs/typescript-oxc.pre-commit-config.yaml
+          pre-commit/configs/components/common-base.pre-commit-config-component.yaml
+          pre-commit/configs/components/typescript-oxc.pre-commit-config-component.yaml
+          --
+          TS_DIR=.
+          "DETECT_SECRETS_ARGS=[--baseline, .secrets.baseline]"
+        language: script
+        pass_filenames: false
       - id: generate-python-typescript-precommit
         name: Generate python+typescript.pre-commit-config.yaml
         entry: >-

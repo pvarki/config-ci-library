@@ -27,6 +27,17 @@ runs:
           TS_DIR=. \
           "DETECT_SECRETS_ARGS=[--baseline, .secrets.baseline]"
       shell: bash
+    - name: Check typescript-oxc config is up to date
+      run: |
+        bash ${{ github.action_path }}/../../../pre-commit/configs/generate.sh \
+          check \
+          pre-commit/configs/typescript-oxc.pre-commit-config.yaml \
+          pre-commit/configs/components/common-base.pre-commit-config-component.yaml \
+          pre-commit/configs/components/typescript-oxc.pre-commit-config-component.yaml \
+          -- \
+          TS_DIR=. \
+          "DETECT_SECRETS_ARGS=[--baseline, .secrets.baseline]"
+      shell: bash
     - name: Check python+typescript config is up to date
       run: |
         bash ${{ github.action_path }}/../../../pre-commit/configs/generate.sh \

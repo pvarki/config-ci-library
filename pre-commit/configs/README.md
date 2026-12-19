@@ -3,18 +3,19 @@
 Pre-commits are assembled from components, under `/components`. Main config files can be compiled
 from multiple components:
 
-| Config                                     | common-base | common-format | python | typescript | golang | kubernetes | terraform |
-| ------------------------------------------ | :---------: | :-----------: | :----: | :--------: | :----: | :--------: | :-------: |
-| `python.pre-commit-config.yaml`            |      ✓      |       ✓       |   ✓    |            |        |            |           |
-| `typescript.pre-commit-config.yaml`        |      ✓      |       ✓       |        |     ✓      |        |            |           |
-| `python+typescript.pre-commit-config.yaml` |      ✓      |       ✓       |   ✓    |     ✓      |        |            |           |
-| `golang.pre-commit-config.yaml`            |      ✓      |       ✓       |        |            |   ✓    |            |           |
-| `kubernetes.pre-commit-config.yaml`        |      ✓      |               |        |            |        |     ✓      |           |
-| `terraform.pre-commit-config.yaml`         |      ✓      |       ✓       |        |            |        |            |     ✓     |
+| Config                                     | common-base | common-format | python | typescript | typescript-oxc | golang | kubernetes | terraform |
+| ------------------------------------------ | :---------: | :-----------: | :----: | :--------: | :------------: | :----: | :--------: | :-------: |
+| `python.pre-commit-config.yaml`            |      ✓      |       ✓       |   ✓    |            |                |        |            |           |
+| `typescript.pre-commit-config.yaml`        |      ✓      |       ✓       |        |     ✓      |                |        |            |           |
+| `typescript-oxc.pre-commit-config.yaml`    |      ✓      |               |        |            |       ✓        |        |            |           |
+| `python+typescript.pre-commit-config.yaml` |      ✓      |       ✓       |   ✓    |     ✓      |                |        |            |           |
+| `golang.pre-commit-config.yaml`            |      ✓      |       ✓       |        |            |                |   ✓    |            |           |
+| `kubernetes.pre-commit-config.yaml`        |      ✓      |               |        |            |                |        |     ✓      |           |
+| `terraform.pre-commit-config.yaml`         |      ✓      |       ✓       |        |            |                |        |            |     ✓     |
 
 (Columns are the components under `/components`; rows are the generated configs.)
 
-`common-base` holds universal hooks; `common-format` holds prettier and can be omitted for languages that bring their own formatter (e.g. the `kubernetes` config uses yamlfmt instead).
+`common-base` holds universal hooks; `common-format` holds prettier and can be omitted for languages that bring their own formatter (e.g. `kubernetes` uses `yamlfmt`, `typescript-oxc` uses `oxfmt` with `TS_DIR=.`).
 
 Every config sets `default_install_hook_types: [pre-commit, commit-msg]`, so `prek install` installs both hook types and the `commit-msg` hook from `common-base` actually runs.
 
