@@ -1,0 +1,24 @@
+- repo: local # Local hooks so versions track the project's package.json
+  hooks:
+    - id: oxlint
+      name: Oxlint
+      entry: ${TS_DIR}/node_modules/.bin/oxlint --fix --deny-warnings --no-error-on-unmatched-pattern
+      language: system
+      types_or: [ts, tsx, javascript, jsx]
+      files: ^${TS_DIR}
+      stages: [pre-commit]
+    - id: oxfmt
+      name: Oxfmt
+      entry: ${TS_DIR}/node_modules/.bin/oxfmt --write --no-error-on-unmatched-pattern
+      language: system
+      types_or:
+        [ts, tsx, javascript, jsx, css, scss, html, json, yaml, markdown]
+      files: ^${TS_DIR}
+      stages: [pre-commit]
+    - id: tsc
+      name: TypeScript type check
+      entry: ${TS_DIR}/node_modules/.bin/tsc -p ${TS_DIR} --noEmit
+      language: system
+      types_or: [ts, tsx]
+      pass_filenames: false
+      stages: [pre-commit]

@@ -20,7 +20,7 @@ Components under `pre-commit/configs/components/`:
 
 - `common-base` — universal hooks (commit-message lint, file hygiene, detect-secrets, actionlint).
 - `common-format` — prettier for `yml|yaml|json|md`; omit it for languages that bring their own formatter (e.g. kubernetes uses yamlfmt).
-- `python`, `typescript`, `golang` — language-specific hooks.
+- `python`, `typescript`, `typescript-oxc`, `golang` — language-specific hooks.
 - `kubernetes` — yamlfmt in Kubernetes style (indentless arrays).
 - `terraform` — fmt, validate, tflint, trivy and a guard against committed state files.
 
@@ -91,6 +91,7 @@ Copy the relevant generated config from `pre-commit/configs/` into your repo as 
 
 - `python.pre-commit-config.yaml`
 - `typescript.pre-commit-config.yaml`
+- `typescript-oxc.pre-commit-config.yaml` (opt-in: `oxlint` + `oxfmt` + `tsc`)
 - `python+typescript.pre-commit-config.yaml`
 - `golang.pre-commit-config.yaml`
 - `kubernetes.pre-commit-config.yaml`
